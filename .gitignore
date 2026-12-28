@@ -1,0 +1,6 @@
+.env
+*.log
+downloads/
+installer/
+bridge.pid
+node_modules/
