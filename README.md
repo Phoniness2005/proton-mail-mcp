@@ -59,7 +59,7 @@ run-mcp.sh  ->  wait-bridge.mjs  ->  src/server.mjs
 ### 1. Install dependencies
 
 ```bash
-cd /workspace/proton-mail-mcp
+cd /path/to/proton-mail-mcp
 npm ci
 sudo apt-get install pass gnupg
 ```
@@ -154,7 +154,7 @@ Attachment inputs for drafts and sends are absolute file paths on the machine ru
 Configure the MCP client to launch the stdio command:
 
 ```
-/workspace/proton-mail-mcp/run-mcp.sh
+/path/to/proton-mail-mcp/run-mcp.sh
 ```
 
 Example client configuration:
@@ -163,13 +163,13 @@ Example client configuration:
 {
   "mcpServers": {
     "proton-mail": {
-      "command": "/workspace/proton-mail-mcp/run-mcp.sh"
+      "command": "/path/to/proton-mail-mcp/run-mcp.sh"
     }
   }
 }
 ```
 
-Do not put credentials in the MCP configuration. The launcher reads them from `.env`, which stays on the local machine. If the project lives elsewhere, update the absolute paths in `run-mcp.sh`, `bridge-ctl.sh`, and `PROTON_BRIDGE_DOWNLOAD_DIR`.
+Do not put credentials in the MCP configuration. The launcher reads them from `.env`, which stays on the local machine. Replace `/path/to/proton-mail-mcp` with the absolute path of your clone. The launcher, `bridge-ctl.sh`, and the default download directory are resolved relative to the repository, so the project can live in any directory.
 
 ## Running tests
 

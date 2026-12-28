@@ -2,9 +2,10 @@
 # MCP stdio launcher for Proton Mail. stdout is reserved for JSON-RPC.
 set -euo pipefail
 
-ENV_FILE="/workspace/proton-mail-mcp/.env"
-CTL="/workspace/proton-mail-mcp/bridge-ctl.sh"
-DIR="/workspace/proton-mail-mcp"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+ENV_FILE="$SCRIPT_DIR/.env"
+CTL="$SCRIPT_DIR/bridge-ctl.sh"
+DIR="$SCRIPT_DIR"
 
 if [[ ! -f "$ENV_FILE" ]]; then
   echo "proton-mail-mcp: missing $ENV_FILE" >&2

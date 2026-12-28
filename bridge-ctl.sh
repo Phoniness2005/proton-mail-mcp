@@ -4,7 +4,8 @@
 # Never prints credentials. Sign-in is done once, interactively, with: bridge-ctl.sh cli
 set -u
 
-DIR="/workspace/proton-mail-mcp"
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+DIR="$SCRIPT_DIR"
 BRIDGE="/usr/lib/protonmail/bridge/bridge"
 LOG="$DIR/bridge.log"
 PIDFILE="$DIR/bridge.pid"

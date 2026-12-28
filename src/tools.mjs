@@ -438,7 +438,7 @@ async function smtpSend(cfg, mail) {
     };
   } catch (err) {
     if (["ECONNREFUSED", "ETIMEDOUT", "ESOCKET"].includes(err.code) && /ECONNREFUSED/.test(err.message + err.code)) {
-      throw new ToolError(`Proton Mail Bridge is not listening for SMTP at ${cfg.smtpHost}:${cfg.smtpPort}. Start it with /workspace/proton-mail-mcp/bridge-ctl.sh start.`);
+      throw new ToolError(`Proton Mail Bridge is not listening for SMTP at ${cfg.smtpHost}:${cfg.smtpPort}. Start it with bridge-ctl.sh start.`);
     }
     if (err.code === "EAUTH") throw new ToolError("Bridge rejected the SMTP login. Check PROTON_BRIDGE_USER and PROTON_BRIDGE_PASSWORD (Bridge-generated mailbox password).");
     throw new ToolError(`SMTP send failed: ${err.response || err.message}`);

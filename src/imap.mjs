@@ -23,7 +23,7 @@ export function describeError(err, cfg) {
     return "Bridge rejected the IMAP login. Check PROTON_BRIDGE_USER and PROTON_BRIDGE_PASSWORD (use the Bridge-generated mailbox password, not the Proton account password). If Bridge was reinstalled or the password was regenerated, update the password.";
   }
   if (["ECONNREFUSED", "EHOSTUNREACH", "ENETUNREACH", "ETIMEDOUT", "CONNECT_TIMEOUT", "GREETING_TIMEOUT"].includes(code) || err?.code === "NoConnection") {
-    return `Cannot reach Proton Mail Bridge IMAP at ${where}. Start it with /workspace/proton-mail-mcp/bridge-ctl.sh start.`;
+    return `Cannot reach Proton Mail Bridge IMAP at ${where}. Start it with bridge-ctl.sh start.`;
   }
   if (code === "ECONNRESET" || code === "ClosedAfterConnectTLS" || /socket/i.test(err?.message || "") && /closed/i.test(err?.message || "")) {
     return `The connection to Proton Mail Bridge at ${where} closed unexpectedly. Check that Bridge is running and signed in (bridge-ctl.sh status).`;
@@ -40,7 +40,7 @@ export async function withImap(fn) {
   const cfg = getConfig();
   requireCredentials(cfg);
   if (!(await portOpen(cfg.imapHost, cfg.imapPort))) {
-    throw new ToolError(`Proton Mail Bridge is not listening for IMAP at ${cfg.imapHost}:${cfg.imapPort}. Start it with /workspace/proton-mail-mcp/bridge-ctl.sh start.`);
+    throw new ToolError(`Proton Mail Bridge is not listening for IMAP at ${cfg.imapHost}:${cfg.imapPort}. Start it with bridge-ctl.sh start.`);
   }
   const client = new ImapFlow({
     host: cfg.imapHost,

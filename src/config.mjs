@@ -1,5 +1,6 @@
 // Configuration from environment. Credentials are read at call time, never logged.
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const LOOPBACK = new Set(["127.0.0.1", "::1", "localhost"]);
 
@@ -25,7 +26,9 @@ export function getConfig() {
     imapPort: port("PROTON_BRIDGE_IMAP_PORT", 1143),
     smtpHost,
     smtpPort: port("PROTON_BRIDGE_SMTP_PORT", 1025),
-    downloadDir: path.resolve(process.env.PROTON_BRIDGE_DOWNLOAD_DIR || "/workspace/proton-mail-mcp/downloads"),
+    downloadDir: path.resolve(
+      process.env.PROTON_BRIDGE_DOWNLOAD_DIR || path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "downloads"),
+    ),
   };
 }
 
